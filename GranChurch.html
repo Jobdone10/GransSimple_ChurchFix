@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Set document-level referrer policy so YouTube accepts the stream request -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>St Aidan's Strathmore - Gran's Live Stream</title>
   
-  <!-- Premium High-Visibility Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* --- CSS Reset & Full TV Viewport Lock --- */
     * {
       margin: 0;
       padding: 0;
@@ -30,7 +29,6 @@
       overflow: hidden;
     }
 
-    /* Ambient Background Glow */
     body::before {
       content: '';
       position: absolute;
@@ -43,7 +41,6 @@
       pointer-events: none;
     }
 
-    /* --- 100% Full Width TV Layout Container --- */
     .container {
       position: relative;
       width: 100vw;
@@ -55,7 +52,6 @@
       overflow: hidden;
     }
 
-    /* --- Wide Header (Left / Right Split) --- */
     header {
       width: 100%;
       padding: 2.5vh 4vw;
@@ -94,7 +90,6 @@
       margin-top: 6px;
     }
 
-    /* Large 12-Hour Clock Display (Top Right) */
     .clock-display {
       font-size: clamp(1.4rem, 3.4vh, 2.6rem);
       font-weight: 700;
@@ -108,7 +103,6 @@
       white-space: nowrap;
     }
 
-    /* --- Gorgeous Expanded Center Stage --- */
     .center-stage {
       position: relative;
       width: 100%;
@@ -117,156 +111,27 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px 4vw;
+      padding: 2vh 4vw;
     }
 
-    /* Waiting Countdown Card View */
-    .hero-card {
+    .video-wrapper {
       width: 100%;
-      max-width: 1100px;
-      background: linear-gradient(145deg, rgba(20, 29, 48, 0.85) 0%, rgba(10, 15, 26, 0.95) 100%);
+      max-width: 1280px;
+      height: 100%;
+      max-height: 720px;
+      background: #000;
       border: 3px solid rgba(229, 193, 88, 0.45);
-      border-radius: 40px;
-      padding: 5vh 4vw;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(229, 193, 88, 0.15);
-      color: inherit;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(229, 193, 88, 0.15);
     }
 
-    .cross-symbol {
-      font-size: clamp(4rem, 10vh, 7.5rem);
-      color: #e5c158;
-      margin-bottom: 10px;
-      text-shadow: 0 0 40px rgba(229, 193, 88, 0.6);
-      animation: gentlePulse 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes gentlePulse {
-      from { transform: scale(0.97); opacity: 0.8; }
-      to { transform: scale(1.03); opacity: 1; }
-    }
-
-    .card-heading {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 4vh, 3.2rem);
-      font-weight: 700;
-      color: #f7f3e9;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
-    }
-
-    /* Stunning Split Countdown Grid */
-    .countdown-container {
-      display: flex;
-      gap: clamp(15px, 2.5vw, 30px);
-      margin-bottom: 25px;
-      justify-content: center;
-    }
-
-    .countdown-box {
-      background: rgba(8, 12, 22, 0.6);
-      border: 2px solid rgba(229, 193, 88, 0.3);
-      border-radius: 20px;
-      padding: 1.2vh 1.8vw;
-      min-width: clamp(85px, 10vw, 130px);
-      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
-    }
-
-    .countdown-value {
-      font-size: clamp(1.8rem, 4vh, 3.2rem);
-      font-weight: 800;
-      color: #e5c158;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .countdown-label {
-      font-size: clamp(0.8rem, 1.6vh, 1.1rem);
-      color: #b0c0d4;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .waiting-subtext {
-      font-size: clamp(1rem, 2.2vh, 1.5rem);
-      color: #b0c0d4;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-    }
-
-    /* ========================================================= */
-    /* LIVE PLAY BUTTON VIEW (Active Sunday 10am to 2pm)         */
-    /* ========================================================= */
-    .play-button-card {
+    .video-wrapper iframe {
       width: 100%;
-      max-width: 1100px;
-      background: linear-gradient(145deg, rgba(20, 60, 40, 0.9) 0%, rgba(10, 30, 20, 0.95) 100%);
-      border: 4px solid #4ade80;
-      border-radius: 40px;
-      padding: 7vh 4vw;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 70px rgba(74, 222, 128, 0.5);
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      animation: superFlashCard 1s ease-in-out infinite alternate;
-      transition: transform 0.2s ease;
+      height: 100%;
+      border: none;
     }
 
-    .play-button-card:focus, .play-button-card:hover {
-      outline: none;
-      transform: scale(1.03);
-      border-color: #ffffff;
-    }
-
-    @keyframes superFlashCard {
-      0% {
-        box-shadow: 0 0 30px rgba(74, 222, 128, 0.4), inset 0 0 20px rgba(74, 222, 128, 0.2);
-      }
-      100% {
-        box-shadow: 0 0 70px rgba(74, 222, 128, 0.9), inset 0 0 40px rgba(74, 222, 128, 0.5);
-      }
-    }
-
-    .play-heading {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2rem, 4.5vh, 3.5rem);
-      font-weight: 700;
-      color: #f7f3e9;
-      margin-bottom: 30px;
-      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
-      line-height: 1.2;
-    }
-
-    .giant-play-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      background: #4ade80;
-      color: #052e16;
-      font-size: clamp(1.3rem, 3.2vh, 2.3rem);
-      font-weight: 800;
-      padding: 18px 50px;
-      border-radius: 60px;
-      box-shadow: 0 10px 30px rgba(74, 222, 128, 0.6);
-      letter-spacing: 0.5px;
-      animation: superFlashButton 0.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes superFlashButton {
-      0% { transform: scale(1); box-shadow: 0 0 15px rgba(74, 222, 128, 0.5); }
-      100% { transform: scale(1.05); box-shadow: 0 0 40px rgba(74, 222, 128, 1); }
-    }
-
-    /* --- Centered Footer Bar --- */
     footer {
       width: 100%;
       padding: 2.5vh 4vw;
@@ -313,7 +178,6 @@
 
   <div class="container">
     
-    <!-- Header -->
     <header>
       <div class="header-left">
         <div class="church-title">St Aidan's Anglican Church</div>
@@ -322,12 +186,22 @@
       <div class="clock-display" id="clockDisplay">Loading time...</div>
     </header>
 
-    <!-- Expanded Center Stage -->
     <div class="center-stage" id="stageContainer">
-      <!-- Dynamic content injected via script -->
+      <div class="video-wrapper">
+        <!-- 
+          Fixes Error 153:
+          1. Uses youtube-nocookie.com domain
+          2. Adds explicit referrerpolicy="strict-origin-when-cross-origin"
+        -->
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCv33gOkkxYsuFR7locz_XwA&autoplay=1&mute=1" 
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; encrypted-media" 
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
 
-    <!-- Centered Footer Bar -->
     <footer>
       <div class="dedication-badge">
         Made with love for Gran ❤️
@@ -338,11 +212,7 @@
 
   <script>
     const clockDisplay = document.getElementById('clockDisplay');
-    const stageContainer = document.getElementById('stageContainer');
 
-    let currentMode = '';
-
-    // --- Live 12-Hour Clock ---
     function updateClock() {
       const now = new Date();
       const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -358,117 +228,9 @@
       clockDisplay.textContent = `${dayName}, ${hours}:${minutes} ${ampm}`;
     }
 
-    // --- Intelligent View Controller ---
-    function evaluateDisplayState() {
-      const now = new Date();
-      const isSunday = (now.getDay() === 0);
-
-      const todayTenAM = new Date(now);
-      todayTenAM.setHours(10, 0, 0, 0);
-
-      const minutesSinceTenAM = (now.getTime() - todayTenAM.getTime()) / (1000 * 60);
-
-      // Play button active ONLY on Sunday between 10:00 AM and 2:00 PM (240 minutes)
-      const isWithinPlayWindow = isSunday && (minutesSinceTenAM >= 0 && minutesSinceTenAM <= 240);
-
-      if (isWithinPlayWindow) {
-        if (currentMode !== 'play') {
-          currentMode = 'play';
-          stageContainer.innerHTML = `
-            <a href="https://www.youtube.com/@staidansstrathmore/live" class="play-button-card" id="interactiveElement" autofocus>
-              <div class="play-heading">It is now 10:00 a.m. Press the OK button to join ✨</div>
-              <div class="giant-play-pill">
-                ▶ PLAY LIVE SERVICE
-              </div>
-            </a>
-          `;
-          autoFocusElement();
-        }
-      } else {
-        if (currentMode !== 'countdown') {
-          currentMode = 'countdown';
-          stageContainer.innerHTML = `
-            <div class="hero-card" id="countdownCard">
-              <div class="cross-symbol">&#10013;</div>
-              <div class="card-heading">Next Sunday Service Broadcast</div>
-
-              <div class="countdown-container">
-                <div class="countdown-box">
-                  <div class="countdown-value" id="cdDays">00</div>
-                  <div class="countdown-label">Days</div>
-                </div>
-                <div class="countdown-box">
-                  <div class="countdown-value" id="cdHours">00</div>
-                  <div class="countdown-label">Hours</div>
-                </div>
-                <div class="countdown-box">
-                  <div class="countdown-value" id="cdMins">00</div>
-                  <div class="countdown-label">Mins</div>
-                </div>
-                <div class="countdown-box">
-                  <div class="countdown-value" id="cdSecs">00</div>
-                  <div class="countdown-label">Secs</div>
-                </div>
-              </div>
-
-              <div class="waiting-subtext">Countdown to Sunday @ 10:00 AM</div>
-            </div>
-          `;
-        }
-
-        // Calculate exact target for upcoming Sunday 10:00 AM
-        const target = new Date(now);
-        const dayOfWeek = now.getDay();
-        let daysUntilSunday = (7 - dayOfWeek) % 7;
-        
-        target.setDate(now.getDate() + daysUntilSunday);
-        target.setHours(10, 0, 0, 0);
-
-        if (isSunday && minutesSinceTenAM > 240) {
-          target.setDate(target.getDate() + 7);
-        } else if (now.getTime() > target.getTime()) {
-          target.setDate(target.getDate() + 7);
-        }
-
-        const diff = target.getTime() - now.getTime();
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        const cdDays = document.getElementById('cdDays');
-        const cdHours = document.getElementById('cdHours');
-        const cdMins = document.getElementById('cdMins');
-        const cdSecs = document.getElementById('cdSecs');
-
-        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
-        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
-        if (cdMins) cdMins.textContent = String(minutes).padStart(2, '0');
-        if (cdSecs) cdSecs.textContent = String(seconds).padStart(2, '0');
-      }
-    }
-
-    function autoFocusElement() {
-      const el = document.getElementById('interactiveElement');
-      if (el) el.focus();
-    }
-
     window.addEventListener('load', () => {
       updateClock();
-      evaluateDisplayState();
-      
       setInterval(updateClock, 1000);
-      setInterval(evaluateDisplayState, 1000);
-    });
-
-    // Android TV Remote Enter / OK key handler
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.keyCode === 13) {
-        if (currentMode === 'play') {
-          window.location.href = "https://www.youtube.com/@staidansstrathmore/live";
-        }
-      }
     });
   </script>
 </body>
