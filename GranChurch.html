@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>St Aidan's Strathmore - Gran's Live Stream</title>
+  
+  <!-- Premium High-Visibility Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <style>
+    /* --- CSS Reset & Hardware Acceleration Base --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0c121e;
+      background: radial-gradient(circle at center, #1b263b 0%, #080d1a 100%);
+      color: #f7f3e9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      width: 100vw;
+      padding: 20px;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0); /* Force GPU acceleration */
+    }
+
+    /* Ambient Background Glow */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.07) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    /* --- Centered Glass Container --- */
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(20, 29, 48, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid rgba(229, 193, 88, 0.35);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8),
+                  0 0 40px rgba(229, 193, 88, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* --- Church Header --- */
+    header {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(10, 15, 26, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+      padding: 24px 20px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(229, 193, 88, 0.2);
+    }
+
+    .church-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #e5c158;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 14px rgba(229, 193, 88, 0.3);
+    }
+
+    .church-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #c8bda7;
+      margin-top: 4px;
+    }
+
+    /* Live 12-Hour Clock Display */
+    .clock-display {
+      margin-top: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e5c158;
+      background: rgba(229, 193, 88, 0.1);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Video Frame & Aspect Ratio --- */
+    .video-area {
+      position: relative;
+      background-color: #000;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* Exact 16:9 Aspect Ratio */
+      overflow: hidden;
+    }
+
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* --- Centered Offline Overlay --- */
+    #offline-display {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #111827 0%, #060910 100%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .cross-symbol {
+      font-size: 5rem;
+      color: #e5c158;
+      opacity: 0.9;
+      margin-bottom: 14px;
+      text-shadow: 0 0 30px rgba(229, 193, 88, 0.5);
+      animation: gentleGlow 3s ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+
+    @keyframes gentleGlow {
+      from { opacity: 0.65; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+
+    .offline-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #f7f3e9;
+      margin-bottom: 8px;
+    }
+
+    .offline-subtext {
+      font-size: 1.1rem;
+      color: #a4b3c6;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* --- Centered Footer Controls --- */
+    footer {
+      width: 100%;
+      padding: 20px 24px;
+      background: rgba(10, 15, 26, 0.9);
+      border-top: 1px solid rgba(229, 193, 88, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      text-align: center;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 193, 88, 0.28);
+      padding: 9px 20px;
+      border-radius: 30px;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ff4d4d;
+      box-shadow: 0 0 12px #ff4d4d;
+      animation: pulseAnimation 1.5s infinite;
+      will-change: box-shadow;
+    }
+
+    @keyframes pulseAnimation {
+      0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.8); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 77, 77, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+    }
+
+    .status-text {
+      font-size: 1.02rem;
+      color: #e2d9c8;
+      font-weight: 400;
+    }
+
+    #countdown-timer {
+      font-weight: 700;
+      color: #e5c158;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Animated Glow Dedication Badge */
+    .dedication-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(229, 193, 88, 0.12);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      padding: 9px 20px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f7f3e9;
+      letter-spacing: 0.3px;
+      animation: goldGlow 3.5s ease-in-out infinite;
+      will-change: box-shadow, border-color, background-color;
+    }
+
+    @keyframes goldGlow {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(229, 193, 88, 0.2), inset 0 0 10px rgba(229, 193, 88, 0.05);
+        border-color: rgba(229, 193, 88, 0.35);
+        background-color: rgba(229, 193, 88, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(229, 193, 88, 0.55), inset 0 0 15px rgba(229, 193, 88, 0.15);
+        border-color: rgba(229, 193, 88, 0.75);
+        background-color: rgba(229, 193, 88, 0.2);
+      }
+    }
+
+    /* ========================================================= */
+    /* LIVE ACTIVE MODE STYLES (Hides UI & Expands Video to 100%) */
+    /* ========================================================= */
+    body.live-active {
+      padding: 0 !important;
+      background: #000 !important;
+    }
+
+    body.live-active::before {
+      opacity: 0 !important;
+    }
+
+    body.live-active .container {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: #000 !important;
+    }
+
+    body.live-active header,
+    body.live-active footer,
+    body.live-active #offline-display {
+      display: none !important;
+    }
+
+    body.live-active .video-area,
+    body.live-active .video-wrapper {
+      height: 100vh !important;
+      width: 100vw !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Mobile/Responsive Adjustments */
+    @media (max-width: 640px) {
+      .church-title { font-size: 1.7rem; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Church Header with Live Clock -->
+    <header>
+      <div class="church-title">St Aidan's Anglican Church</div>
+      <div class="church-subtitle">Strathmore</div>
+      <div class="clock-display" id="clockDisplay">Loading time...</div>
+    </header>
+
+    <!-- Main Video Player / Offline Screen -->
+    <div class="video-area">
+      <div class="video-wrapper">
+        
+        <!-- Live Stream Embedded Frame -->
+        <iframe 
+          id="streamFrame"
+          src="https://www.youtube.com/embed/live_stream?channel=UCPO-gKPUjDsVeZ5a8PbyX4g&autoplay=1&mute=0&enablejsapi=1&rel=0&modestbranding=1" 
+          allow="autoplay; encrypted-media; fullscreen; accelerometer; gyroscope; picture-in-picture">
+        </iframe>
+        
+        <!-- Offline Waiting Overlay -->
+        <div id="offline-display">
+          <div class="cross-symbol">&#10013;</div>
+          <div class="offline-title">The service is currently offline</div>
+          <div class="offline-subtext">The stream will begin automatically once live</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer Bar -->
+    <footer>
+      <!-- Status Pill -->
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        <div class="status-text">
+          Checking if service has started in <span id="countdown-timer">01:00</span>
+        </div>
+      </div>
+
+      <!-- Glowing Animated Personal Dedication Banner -->
+      <div class="dedication-badge">
+        Made with love for Gran ❤️
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const REFRESH_INTERVAL_SECONDS = 60; // 1-minute check interval
+    let secondsRemaining = REFRESH_INTERVAL_SECONDS;
+    let countdownInterval = null;
+    let ytPlayer = null;
+    let isStreamLive = false;
+
+    const timerDisplay = document.getElementById('countdown-timer');
+    const offlineDisplay = document.getElementById('offline-display');
+    const clockDisplay = document.getElementById('clockDisplay');
+
+    // --- 12-Hour Live Clock & Day Function ---
+    function updateClock() {
+      const now = new Date();
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const dayName = days[now.getDay()];
+      
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      
+      hours = hours % 12;
+      hours = hours ? hours : 12; // convert 0 to 12
+      
+      clockDisplay.textContent = `${dayName}, ${hours}:${minutes} ${ampm}`;
+    }
+
+    // --- YouTube IFrame Player API Initialization ---
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('streamFrame', {
+        events: {
+          'onStateChange': onPlayerStateChange,
+          'onError': onPlayerError
+        }
+      });
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        enterLiveMode();
+      } 
+      else if (event.data === YT.PlayerState.ENDED) {
+        exitLiveMode();
+      }
+    }
+
+    function onPlayerError() {
+      if (!isStreamLive) {
+        exitLiveMode();
+      }
+    }
+
+    // --- Enter Live Mode: Hide UI & Expand Video Fullscreen ---
+    function enterLiveMode() {
+      if (isStreamLive) return;
+      isStreamLive = true;
+
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      document.body.classList.add('live-active');
+      offlineDisplay.style.display = 'none';
+    }
+
+    // --- Exit Live Mode: Return to Centered Waiting Screen ---
+    function exitLiveMode() {
+      isStreamLive = false;
+
+      document.body.classList.remove('live-active');
+      offlineDisplay.style.display = 'flex';
+
+      startCountdown();
+    }
+
+    // --- Countdown Timer Logic ---
+    function startCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      secondsRemaining = REFRESH_INTERVAL_SECONDS;
+      updateDisplay();
+
+      countdownInterval = setInterval(() => {
+        if (isStreamLive) return;
+
+        secondsRemaining--;
+        if (secondsRemaining <= 0) {
+          secondsRemaining = 0;
+          updateDisplay();
+          attemptStreamRefresh();
+        } else {
+          updateDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateDisplay() {
+      const minutes = Math.floor(secondsRemaining / 60);
+      const seconds = secondsRemaining % 60;
+      const formattedMinutes = String(minutes).padStart(2, '0');
+      const formattedSeconds = String(seconds).padStart(2, '0');
+      timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
+    }
+
+    function attemptStreamRefresh() {
+      if (document.visibilityState === "visible" && !isStreamLive) {
+        window.location.reload(true);
+      }
+    }
+
+    // Initial load
+    window.addEventListener('load', () => {
+      updateClock();
+      setInterval(updateClock, 1000); // Live clock tick every second
+      startCountdown();
+    });
+
+    // Reset page automatically when Gran re-opens the app next week
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && !isStreamLive) {
+        window.location.reload(true);
+      }
+    });
+  </script>
+</body>
+</html>
