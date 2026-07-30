@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Set document-level referrer policy so YouTube accepts the stream request -->
-  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>St Aidan's Strathmore - Gran's Live Stream</title>
   
+  <!-- Premium Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,18 +28,6 @@
       overflow: hidden;
     }
 
-    body::before {
-      content: '';
-      position: absolute;
-      width: 1200px;
-      height: 1200px;
-      background: radial-gradient(circle, rgba(229, 193, 88, 0.07) 0%, rgba(0, 0, 0, 0) 65%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
     .container {
       position: relative;
       width: 100vw;
@@ -49,7 +36,6 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: stretch;
-      overflow: hidden;
     }
 
     header {
@@ -58,17 +44,9 @@
       background: linear-gradient(180deg, rgba(8, 12, 22, 0.95) 0%, rgba(8, 12, 22, 0.5) 100%);
       border-bottom: 2px solid rgba(229, 193, 88, 0.3);
       display: flex;
-      flex-direction: row;
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
-      z-index: 20;
-    }
-
-    .header-left {
-      text-align: left;
-      display: flex;
-      flex-direction: column;
     }
 
     .church-title {
@@ -76,8 +54,6 @@
       font-size: clamp(2.2rem, 4.6vh, 3.8rem);
       font-weight: 700;
       color: #e5c158;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 20px rgba(229, 193, 88, 0.3);
       line-height: 1.1;
     }
 
@@ -98,17 +74,11 @@
       border: 2px solid rgba(229, 193, 88, 0.35);
       padding: 12px 28px;
       border-radius: 40px;
-      letter-spacing: 1px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-      white-space: nowrap;
     }
 
     .center-stage {
-      position: relative;
-      width: 100%;
       flex: 1;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 2vh 4vw;
@@ -123,31 +93,25 @@
       border: 3px solid rgba(229, 193, 88, 0.45);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(229, 193, 88, 0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
     }
 
-    .video-wrapper iframe {
+    #player {
       width: 100%;
       height: 100%;
-      border: none;
     }
 
     footer {
       width: 100%;
       padding: 2.5vh 4vw;
-      background: linear-gradient(0deg, rgba(8, 12, 22, 0.95) 0%, rgba(8, 12, 22, 0.6) 100%);
+      background: rgba(8, 12, 22, 0.95);
       border-top: 2px solid rgba(229, 193, 88, 0.3);
       display: flex;
       justify-content: center;
-      align-items: center;
       flex-shrink: 0;
-      z-index: 20;
     }
 
     .dedication-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       background: rgba(229, 193, 88, 0.12);
       border: 2px solid rgba(229, 193, 88, 0.35);
       padding: 10px 32px;
@@ -155,83 +119,76 @@
       font-size: clamp(1rem, 2.4vh, 1.7rem);
       font-weight: 700;
       color: #f7f3e9;
-      letter-spacing: 0.3px;
-      animation: goldGlow 3.5s ease-in-out infinite;
-      white-space: nowrap;
-    }
-
-    @keyframes goldGlow {
-      0%, 100% {
-        box-shadow: 0 0 10px rgba(229, 193, 88, 0.2), inset 0 0 12px rgba(229, 193, 88, 0.05);
-        border-color: rgba(229, 193, 88, 0.35);
-        background-color: rgba(229, 193, 88, 0.12);
-      }
-      50% {
-        box-shadow: 0 0 25px rgba(229, 193, 88, 0.6), inset 0 0 18px rgba(229, 193, 88, 0.15);
-        border-color: rgba(229, 193, 88, 0.8);
-        background-color: rgba(229, 193, 88, 0.22);
-      }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    
     <header>
-      <div class="header-left">
+      <div>
         <div class="church-title">St Aidan's Anglican Church</div>
         <div class="church-subtitle">Strathmore</div>
       </div>
       <div class="clock-display" id="clockDisplay">Loading time...</div>
     </header>
 
-    <div class="center-stage" id="stageContainer">
+    <div class="center-stage">
       <div class="video-wrapper">
-        <!-- 
-          Fixes Error 153:
-          1. Uses youtube-nocookie.com domain
-          2. Adds explicit referrerpolicy="strict-origin-when-cross-origin"
-        -->
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCv33gOkkxYsuFR7locz_XwA&autoplay=1&mute=1" 
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="autoplay; encrypted-media" 
-          allowfullscreen>
-        </iframe>
+        <!-- Target container for YouTube IFrame API -->
+        <div id="player"></div>
       </div>
     </div>
 
     <footer>
-      <div class="dedication-badge">
-        Made with love for Gran ❤️
-      </div>
+      <div class="dedication-badge">Made with love for Gran ❤️</div>
     </footer>
-
   </div>
 
-  <script>
-    const clockDisplay = document.getElementById('clockDisplay');
+  <!-- Load YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
 
+  <script>
+    // --- Live Clock ---
     function updateClock() {
       const now = new Date();
       const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const dayName = days[now.getDay()];
-      
       let hours = now.getHours();
       const minutes = String(now.getMinutes()).padStart(2, '0');
       const ampm = hours >= 12 ? 'PM' : 'AM';
-      
-      hours = hours % 12;
-      hours = hours ? hours : 12;
-      
-      clockDisplay.textContent = `${dayName}, ${hours}:${minutes} ${ampm}`;
+      hours = hours % 12 ? hours % 12 : 12;
+      document.getElementById('clockDisplay').textContent = `${days[now.getDay()]}, ${hours}:${minutes} ${ampm}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- Official YouTube API Setup ---
+    let player;
+
+    // Called automatically when the YouTube API script finishes loading
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: '21X5lGlDOfg', // NASA 24/7 Live ISS Stream Video ID
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          'autoplay': 1,
+          'mute': 1,
+          'controls': 1,
+          'rel': 0,
+          'playsinline': 1,
+          'enablejsapi': 1,
+          'origin': window.location.origin
+        },
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
     }
 
-    window.addEventListener('load', () => {
-      updateClock();
-      setInterval(updateClock, 1000);
-    });
+    function onPlayerReady(event) {
+      event.target.mute();
+      event.target.playVideo();
+    }
   </script>
 </body>
 </html>
